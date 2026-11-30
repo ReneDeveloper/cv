@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Generator | Editor</title>
+  <style>
+    :root{--ink:#142b43;--teal:#2f7c83;--muted:#66788a;--line:#dce5ea;--paper:#fff;--bg:#f3f6f8;--soft:#eaf1f3;--red:#a43b35;--green:#28734c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+    header{background:var(--ink);color:#fff;padding:22px max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
+    header h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.02em}header p{margin:3px 0 0;color:#c3d1dc;font-size:13px}
+    main{max-width:1160px;margin:26px auto;padding:0 18px}.toolbar,.editor-card,.help{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 20px #162d4210}
+    .toolbar{padding:16px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar label{font-size:13px;color:var(--muted);font-weight:600}
+    select,input,button{font:inherit;border-radius:8px;border:1px solid var(--line);padding:9px 13px;background:#fff;color:var(--ink)}input#modeName{width:150px}button{cursor:pointer;font-weight:650;transition:.15s}button:hover{border-color:var(--teal);transform:translateY(-1px)}button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button.copy{background:#edf4f5}button:disabled{opacity:.55;cursor:wait;transform:none}.spacer{flex:1}
+    .tabs{display:flex;gap:8px;margin:0 0 -1px 14px;position:relative;z-index:1}.tab{border-radius:9px 9px 0 0;border-bottom:0;padding:9px 18px;color:var(--muted)}.tab.active{background:#fff;color:var(--teal);border-color:var(--line)}
+    .editor-card{border-top-left-radius:0;padding:18px}.editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.editor-head h2{font-size:16px;margin:0}.hint{color:var(--muted);font-size:12px}
+    textarea{width:100%;min-height:62vh;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:16px;background:#fbfcfd;color:#203449;font:13px/1.55 Consolas,"Cascadia Code",monospace;tab-size:2;white-space:pre;overflow:auto;outline:none}textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #2f7c8318}
+    .status{min-height:26px;padding:7px 2px 0;font-size:13px;color:var(--muted)}.status.error{color:var(--red)}.status.ok{color:var(--green)}.help{padding:14px 18px;margin-top:14px;color:var(--muted);font-size:12px}.help strong{color:var(--ink)}
+    @media(max-width:700px){header{padding:18px;display:block}.toolbar{align-items:stretch}.spacer{display:none}main{margin:16px auto}.editor-card{padding:12px}textarea{min-height:65vh}.toolbar button,.toolbar select,.toolbar input{flex:1}}
+  </style>
+</head>
+<body>
+  <header><div><h1>CV GENERATOR</h1><p>Editor local de datos y traducciones</p></div><div style="font-size:12px;color:#c3d1dc">Los cambios se guardan en archivos JSON del proyecto</div></header>
+  <main>
+    <section class="toolbar" aria-label="Acciones del CV">
+      <label for="mode">Perfil</label><select id="mode" aria-label="Perfil del CV"></select>
+      <label for="modeName">Nombre editable</label><input id="modeName" type="text" maxlength="40" aria-label="Nombre del perfil"><button id="saveModeName">Guardar nombre</button>
+      <label for="template">Plantilla</label><select id="template"></select>
+      <label for="palette">Colores</label><select id="palette" aria-label="Paleta de colores"></select>
+      <button id="save" class="primary">Guardar JSON</button>
+      <button id="translate">Traducir a...</button>
+      <select id="target" aria-label="Idioma de destino"><option value="ja">Japonés</option><option value="es">Español</option><option value="en">English</option></select>
+      <button id="copy" class="copy">Copiar inglés a japonés</button>
+      <button id="generate">Generar PDF</button>
+      <span class="spacer"></span><a id="pdfLink" hidden target="_blank" rel="noopener">Abrir PDF</a>
+    </section>
+    <nav class="tabs" aria-label="Idioma del JSON">
+      <button class="tab active" data-lang="en">English</button><button class="tab" data-lang="es">Español</button><button class="tab" data-lang="ja">日本語</button>
+    </nav>
+    <section class="editor-card">
+      <div class="editor-head"><h2 id="editorTitle">JSON · English</h2><span class="hint">Edita el JSON directamente; cada viñeta aparece en su propia línea.</span></div>
+      <textarea id="editor" spellcheck="false" aria-label="Editor de JSON"></textarea>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+    <aside class="help"><strong>Traducción gratuita:</strong> el botón de traducción envía los textos del CV a MyMemory para traducirlos. El servicio anónimo informa un límite de 5.000 caracteres diarios. Los nombres propios, fechas, empresas, URLs y tecnologías se conservan. La traducción automática puede requerir revisión.</aside>
+  </main>
+  <script>
+    const names={en:"English",es:"Español",ja:"日本語"};
+    const buffers={};let current="en",currentMode="dba",templates=[],modes=[],metadataLoaded=false;
+    const editor=document.querySelector("#editor"),status=document.querySelector("#status"),title=document.querySelector("#editorTitle");
+    const bufferKey=(mode,lang)=>`${mode}:${lang}`;
+    function announce(message,kind=""){status.textContent=message;status.className=`status ${kind}`}
+    function capture(){if(current)buffers[bufferKey(currentMode,current)]=editor.value}
+    function dataFromBuffer(lang=current){const raw=buffers[bufferKey(currentMode,lang)]??(lang===current?editor.value:"");try{return JSON.parse(raw)}catch(e){throw new Error(`JSON ${names[lang]} inválido: ${e.message}`)}}
+    async function api(path,payload){const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw new Error(result.error||"Error del servidor");return result}
+    function updateModeName(){const selected=modes.find(item=>item.id===currentMode);document.querySelector("#modeName").value=selected?.name||currentMode;document.querySelector("#mode").value=currentMode}
+    function populateOptions(result){if(metadataLoaded)return;modes=result.modes;document.querySelector("#mode").innerHTML=modes.map(item=>`<option value="${item.id}">${item.name}</option>`).join("");document.querySelector("#template").innerHTML=result.templates.map(item=>`<option value="${item.id}">${item.name}</option>`).join("");document.querySelector("#palette").innerHTML=result.palettes.map(item=>`<option value="${item.id}">${item.name}</option>`).join("");metadataLoaded=true;updateModeName()}
+    async function loadLanguage(lang,shouldCapture=true){if(shouldCapture)capture();current=lang;document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.lang===lang));title.textContent=`JSON · ${names[lang]} · ${document.querySelector("#modeName").value||currentMode}`;const key=bufferKey(currentMode,lang);if(buffers[key]){editor.value=buffers[key];announce(`JSON ${names[lang]} listo.`);return}try{const response=await fetch(`/api/cv?lang=${lang}&mode=${currentMode}`);const result=await response.json();if(!response.ok||result.error)throw new Error(result.error||"No se pudo cargar el perfil.");populateOptions(result);modes=result.modes;updateModeName();buffers[key]=JSON.stringify(result.data,null,2);editor.value=buffers[key];title.textContent=`JSON · ${names[lang]} · ${document.querySelector("#modeName").value}`;announce(`JSON ${names[lang]} del perfil cargado.`)}catch(error){announce(error.message,"error")}}
+    document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>loadLanguage(tab.dataset.lang)));
+    document.querySelector("#mode").addEventListener("change",()=>{capture();currentMode=document.querySelector("#mode").value;updateModeName();loadLanguage(current,false)});
+    document.querySelector("#saveModeName").addEventListener("click",async()=>{try{const result=await api("/api/modes/save",{mode:currentMode,name:document.querySelector("#modeName").value});modes=result.modes;document.querySelector("#mode").innerHTML=modes.map(item=>`<option value="${item.id}">${item.name}</option>`).join("");updateModeName();title.textContent=`JSON · ${names[current]} · ${document.querySelector("#modeName").value}`;announce("Nombre del perfil guardado.","ok")}catch(error){announce(error.message,"error")}});
+    editor.addEventListener("input",capture);
+    document.querySelector("#save").addEventListener("click",async()=>{try{const data=dataFromBuffer();announce("Guardando...");const result=await api("/api/save",{mode:currentMode,language:current,data});buffers[bufferKey(currentMode,current)]=JSON.stringify(result.data,null,2);editor.value=buffers[bufferKey(currentMode,current)];announce(`JSON ${names[current]} guardado. Certificaciones ordenadas por año descendente.`,"ok")}catch(error){announce(error.message,"error")}});
+    document.querySelector("#copy").addEventListener("click",async()=>{if(!confirm("Esto reemplaza el JSON japonés de este perfil con los valores actuales en inglés. ¿Continuar?"))return;try{let source;if(buffers[bufferKey(currentMode,"en")])source=JSON.parse(buffers[bufferKey(currentMode,"en")]);else{const response=await fetch(`/api/cv?lang=en&mode=${currentMode}`);const result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudo cargar el JSON inglés.");source=result.data}announce("Copiando el JSON inglés a japonés...");const result=await api("/api/copy",{mode:currentMode,source:"en",target:"ja",data:source});buffers[bufferKey(currentMode,"ja")]=JSON.stringify(result.data,null,2);if(current==="ja")editor.value=buffers[bufferKey(currentMode,"ja")];announce("JSON inglés copiado al japonés. Puedes traducirlo o editarlo después.","ok")}catch(error){announce(error.message,"error")}});
+    document.querySelector("#translate").addEventListener("click",async()=>{try{capture();const target=document.querySelector("#target").value;const data=dataFromBuffer();if(target===current)throw new Error("Elige un idioma de destino distinto al que estás editando.");if(!confirm(`Se enviarán los textos de este CV a MyMemory para traducirlos de ${names[current]} a ${names[target]}. ¿Continuar?`))return;document.querySelector("#translate").disabled=true;announce("Traduciendo textos. Puede tardar según la cantidad de campos...");const result=await api("/api/translate",{mode:currentMode,source:current,target,data});const saved=await api("/api/save",{mode:currentMode,language:target,data:result.data});buffers[bufferKey(currentMode,target)]=JSON.stringify(saved.data,null,2);announce(`Traducción guardada en ${names[target]}. Revísala antes de generar el PDF.`,"ok")}catch(error){announce(error.message,"error")}finally{document.querySelector("#translate").disabled=false}});
+    document.querySelector("#generate").addEventListener("click",async()=>{try{const data=dataFromBuffer();const saved=await api("/api/save",{mode:currentMode,language:current,data});buffers[bufferKey(currentMode,current)]=JSON.stringify(saved.data,null,2);editor.value=buffers[bufferKey(currentMode,current)];announce("Generando PDF...");const result=await api("/api/generate",{mode:currentMode,language:current,template:document.querySelector("#template").value,palette:document.querySelector("#palette").value});const link=document.querySelector("#pdfLink");link.href=result.url;link.textContent=`Abrir ${result.file}`;link.hidden=false;announce(`PDF ${names[current]} del perfil generado.`,"ok")}catch(error){announce(error.message,"error")}});
+    loadLanguage("en");
+  </script>
+</body>
+</html>

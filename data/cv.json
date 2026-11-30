@@ -1,0 +1,236 @@
+{
+  "personal": {
+    "name": "René Silva",
+    "photo_path": "../assets/profile.jpg",
+    "headline": "Senior Database Administrator (DBA)",
+    "highlight": "10+ years administering databases at Walmart\n3+ years working in English",
+    "location": "Chile · Remote",
+    "email": "rsilcas@outlook.es",
+    "phone": "+56934812794",
+    "website": "https://www.linkedin.com/in/rsilcas/"
+  },
+  "summary": "Senior Database Administrator with 20 years of experience across retail, insurance, analytics, and application development. Experienced in Oracle, SQL Server, PostgreSQL, MySQL, and cloud database environments including OCI and Azure. Focused on reliable database operations, performance, migrations, and platforms that support business needs.",
+  "skills": [
+    {
+      "category": "Databases",
+      "items": [
+        "SQL Server",
+        "Snowflake",
+        "Oracle",
+        "Teradata",
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "AWS Aurora PostgreSQL"
+      ]
+    },
+    {
+      "category": "Data Engineering",
+      "items": [
+        "Azure Data Factory",
+        "Talend",
+        "DataStage",
+        "Informatica PowerCenter",
+        "SSIS",
+        "Airflow (learning)",
+        "Analysis Services",
+        "ETL",
+        "Data Warehousing",
+        "Data Lakes",
+        "Analytics",
+        "Automation",
+        "REST APIs",
+        "ERP / CRM integration"
+      ]
+    },
+    {
+      "category": "Cloud Platforms",
+      "items": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Alibaba",
+        "OCI"
+      ]
+    },
+    {
+      "category": "Operating Systems",
+      "items": [
+        "Linux",
+        "AIX",
+        "Windows",
+        "macOS",
+        "Android"
+      ]
+    },
+    {
+      "category": "Programming",
+      "items": [
+        "Python",
+        "SQL",
+        "Java",
+        "PHP"
+      ]
+    },
+    {
+      "category": "Data Distribution",
+      "items": [
+        "AWS EC2",
+        "AWS S3",
+        "Java",
+        "J2EE / Struts",
+        "GEO tools",
+        "OLAP cubes"
+      ]
+    },
+    {
+      "category": "Languages",
+      "items": [
+        "Spanish (native)",
+        "English (intermediate; working toward advanced)"
+      ]
+    },
+    {
+      "category": "Others",
+      "items": [
+        "Scrapers",
+        "Crawlers",
+        "Voice bots",
+        "Speech recognition",
+        "Softaculous",
+        "UiPath"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Falabella.com",
+      "company_url": "https://www.bancofalabella.cl/",
+      "position": "Senior DBA / Data Engineer",
+      "start_date": "03-2022",
+      "end_date": "now",
+      "bullets": [
+        "Manage 150+ SQL Server instances across on-premises and Azure environments.",
+        "Manage 200+ Oracle databases across on-premises and OCI environments.",
+        "Manage MySQL and PostgreSQL databases across on-premises and Azure environments.",
+        "Support database migrations to cloud platforms.",
+        "Automate daily database health checks.",
+        "Automate checks to detect database issues and identify technical debt.",
+        "Automate the identification of unused data and underused database capabilities."
+      ]
+    },
+    {
+      "company": "Data.ai / TheHackettGroup.com",
+      "position": "Senior DBA / Data Engineer",
+      "start_date": "05-2020",
+      "end_date": "10-2022",
+      "note": "Concurrent engagement with Falabella.com",
+      "bullets": [
+        "Worked with cloud data warehouses and data lakes.",
+        "Contributed to smart data tools and data platform improvements."
+      ]
+    },
+    {
+      "company": "Shopping Mallplaza",
+      "position": "Data Engineer",
+      "start_date": "03-2019",
+      "end_date": "03-2020",
+      "bullets": [
+        "Supported data integration and analytics initiatives."
+      ]
+    },
+    {
+      "company": "Walmart",
+      "position": "as Data Engineer",
+      "start_date": "09-2008",
+      "end_date": "09-2013",
+      "tenure": "5 years",
+      "bullets": [
+        "Supported GEO Analytics and data engineering initiatives.",
+        "Contributed to Geo Intelligence initiatives.",
+        "Helped build geolocation and GEO Analytics solutions."
+      ]
+    },
+    {
+      "company": "Walmart",
+      "position": "as Senior DBA",
+      "start_date": "09-2013",
+      "end_date": "09-2018",
+      "tenure": "5 years",
+      "bullets": [
+        "Administered SQL Server and Oracle databases.",
+        "Improved database performance.",
+        "Contributed to decommissioning legacy systems and unused databases, drawing on database archiving expertise."
+      ]
+    },
+    {
+      "company": "HDI Insurance",
+      "position": "Application Development / Database Development",
+      "start_date": "08-2005",
+      "end_date": "09-2008",
+      "tenure": "More than 3 years",
+      "bullets": [
+        "Developed applications using Java and Oracle.",
+        "Worked on application and database development in an insurance environment."
+      ]
+    },
+    {
+      "company": "Outsourcing to HDI Insurance",
+      "position": "Analyst",
+      "start_date": "03-2005",
+      "end_date": "08-2005",
+      "bullets": [
+        "Worked with cloud data warehouses and data lakes.",
+        "Contributed to the development of smart data tools and data platform capabilities."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Santiago, Chile (USACH)",
+      "qualification": "Computer Engineer",
+      "start_date": "2000",
+      "end_date": "2005"
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "Network and Security",
+      "year": "2017",
+      "issuer": "SONDA"
+    },
+    {
+      "name": "Oracle 12g Administration",
+      "year": "2016",
+      "issuer": "Oracle"
+    },
+    {
+      "name": "SQL Server Integration Services (SSIS) Administration",
+      "year": "2014",
+      "issuer": "Microsoft"
+    },
+    {
+      "name": "SQL Server Administration",
+      "year": "2013",
+      "issuer": "Microsoft"
+    },
+    {
+      "name": "IT Project Manager",
+      "year": "2008",
+      "issuer": "Universidad de Chile"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "detail": "2010 - DUOC UC, Intermediate English Conversation"
+    },
+    {
+      "name": "Japanese",
+      "detail": "2001-2002 - Japanese I & II, USACH\n2015-2023 - Katakana, Hiragana & Kanji reading\n2026 - Preparing for the JLPT N5 certification exam"
+    }
+  ],
+  "locale": "en",
+  "profile_mode": "dba"
+}

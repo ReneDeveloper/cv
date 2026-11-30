@@ -1,0 +1,236 @@
+{
+  "personal": {
+    "name": "René Silva",
+    "photo_path": "../assets/profile.jpg",
+    "headline": "シニアデータベース管理者 (DBA)",
+    "highlight": "Walmartでのデータベース管理経験10年以上\n英語を使用した業務経験 3年以上",
+    "location": "チリ · リモート",
+    "email": "rsilcas@outlook.es",
+    "phone": "+56934812794",
+    "website": "https://www.linkedin.com/in/rsilcas/"
+  },
+  "summary": "小売、保険、分析、アプリケーション開発分野で約20年の経験を持つシニアデータベース管理者です。Oracle、SQL Server、PostgreSQL、MySQL、およびOCIやAzureなどのクラウド環境におけるデータベース運用を経験しています。信頼性の高い運用、性能改善、移行、ビジネスを支えるデータベース基盤に注力しています。",
+  "skills": [
+    {
+      "category": "データベース",
+      "items": [
+        "SQL Server",
+        "Snowflake",
+        "Oracle",
+        "Teradata",
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "AWS Aurora PostgreSQL"
+      ]
+    },
+    {
+      "category": "データエンジニアリング",
+      "items": [
+        "Azure Data Factory",
+        "Talend",
+        "DataStage",
+        "Informatica PowerCenter",
+        "SSIS",
+        "Airflow (learning)",
+        "Analysis Services",
+        "ETL",
+        "Data Warehousing",
+        "Data Lakes",
+        "Analytics",
+        "Automation",
+        "REST APIs",
+        "ERP / CRM integration"
+      ]
+    },
+    {
+      "category": "ベストなクラウドプラットフォーム",
+      "items": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Alibaba",
+        "OCI"
+      ]
+    },
+    {
+      "category": "オペレーティングシステム",
+      "items": [
+        "Linux",
+        "AIX",
+        "Windows",
+        "macOS",
+        "Android"
+      ]
+    },
+    {
+      "category": "プログラミング",
+      "items": [
+        "Python",
+        "SQL",
+        "Java",
+        "PHP"
+      ]
+    },
+    {
+      "category": "陳腐化データ",
+      "items": [
+        "AWS EC2",
+        "AWS S3",
+        "Java",
+        "J2EE / Struts",
+        "GEO tools",
+        "OLAP cubes"
+      ]
+    },
+    {
+      "category": "言語",
+      "items": [
+        "Spanish (native)",
+        "English (intermediate; working toward advanced)"
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        "Scrapers",
+        "Crawlers",
+        "Voice bots",
+        "Speech recognition",
+        "Softaculous",
+        "UiPath"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Falabella.com",
+      "company_url": "https://www.bancofalabella.cl/",
+      "position": "シニアDBA / データエンジニア",
+      "start_date": "03-2022",
+      "end_date": "now",
+      "bullets": [
+        "オンプレミスとAzure環境の両方で150以上のSQL Serverインスタンスを管理します。",
+        "オンプレミスとOCI環境の両方で200以上のOracleデータベースを管理します。",
+        "オンプレミス環境とAzure環境の両方でMySQLおよびPostgreSQLデータベースを管理します。",
+        "クラウドプラットフォームへのデータベース移行をサポートします。",
+        "毎日のデータベースのヘルスチェックを自動化する。",
+        "チェックを自動化して、データベースの問題を検出し、技術的負債を特定します。",
+        "未使用のデータと使用率の低いデータベース機能の特定を自動化します。"
+      ]
+    },
+    {
+      "company": "Data.ai / TheHackettGroup.com",
+      "position": "シニアDBA / データエンジニア",
+      "start_date": "05-2020",
+      "end_date": "10-2022",
+      "note": "Falabella.comとの同時契約",
+      "bullets": [
+        "クラウドデータウェアハウスとデータレイクを使用した経験がある。",
+        "スマートデータツールとデータプラットフォームの改善に貢献。"
+      ]
+    },
+    {
+      "company": "Shopping Mallplaza",
+      "position": "データエンジニア",
+      "start_date": "03-2019",
+      "end_date": "03-2020",
+      "bullets": [
+        "データ統合および分析イニシアティブをサポート。"
+      ]
+    },
+    {
+      "company": "Walmart",
+      "position": "as Data Engineer",
+      "start_date": "09-2008",
+      "end_date": "09-2013",
+      "tenure": "5 years",
+      "bullets": [
+        "GEOアナリティクスおよびデータエンジニアリングの取り組みをサポート。",
+        "ジオインテリジェンスの取り組みに貢献。",
+        "位置情報およびGEOアナリティクスのソリューション構築を支援。"
+      ]
+    },
+    {
+      "company": "Walmart",
+      "position": "as Senior DBA",
+      "start_date": "09-2013",
+      "end_date": "09-2018",
+      "tenure": "5 years",
+      "bullets": [
+        "SQL ServerおよびOracleデータベースの管理。",
+        "データベースのパフォーマンスを向上しました。",
+        "データベースのアーカイブに関する専門知識を活用し、レガシーシステムや未使用のデータベースの廃止に貢献。"
+      ]
+    },
+    {
+      "company": "HDI Insurance",
+      "position": "アプリケーション開発/データベース開発",
+      "start_date": "08-2005",
+      "end_date": "09-2008",
+      "tenure": "More than 3 years",
+      "bullets": [
+        "JavaとOracleを使用してアプリケーションを開発。",
+        "保険業界におけるアプリケーションおよびデータベースの開発に従事。"
+      ]
+    },
+    {
+      "company": "Outsourcing to HDI Insurance",
+      "position": "アナリスト",
+      "start_date": "03-2005",
+      "end_date": "08-2005",
+      "bullets": [
+        "クラウドデータウェアハウスとデータレイクを使用した経験がある。",
+        "スマートデータツールとデータプラットフォーム機能の開発に貢献。"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "チリ、サンティアゴ大学（USACH）",
+      "qualification": "コンピュータエンジニア",
+      "start_date": "2000",
+      "end_date": "2005"
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "ネットワークとセキュリティ",
+      "year": "2017",
+      "issuer": "SONDA"
+    },
+    {
+      "name": "Oracle 12gの管理",
+      "year": "2016",
+      "issuer": "Oracle"
+    },
+    {
+      "name": "SQL Server Integration Services（SSIS）管理",
+      "year": "2014",
+      "issuer": "Microsoft"
+    },
+    {
+      "name": "サーバー管理",
+      "year": "2013",
+      "issuer": "Microsoft"
+    },
+    {
+      "name": "Project Manager",
+      "year": "2008",
+      "issuer": "Universidad de Chile"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Japanese",
+      "detail": "2010年 - DUOC UC、中級英語会話"
+    },
+    {
+      "name": "日本語",
+      "detail": "2001年～2002年 - 日本語IおよびII、USACH\n2015年～2023年 - カタカナ、ひらがな、漢字の読み方\n2026年 - JLPT N5認定試験の準備"
+    }
+  ],
+  "locale": "英語",
+  "profile_mode": "dba"
+}

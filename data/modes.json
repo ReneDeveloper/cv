@@ -1,0 +1,12 @@
+{
+  "modes": [
+    {
+      "id": "dba",
+      "name": "DBA"
+    },
+    {
+      "id": "data_engineer",
+      "name": "DATA_ENGINEER"
+    }
+  ]
+}
